@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Web-Room Design System - Cozy Chat Experience */
+
+@layer base {
+  :root {
+    /* Core Colors - Warm, cozy palette */
+    --background: 25 15% 8%;
+    --foreground: 30 15% 95%;
+
+    /* Chat Room Ambiance */
+    --room-glow: 25 60% 45%;
+    --room-ambient: 35 25% 12%;
+    --room-surface: 25 20% 15%;
+    --room-surface-elevated: 25 25% 18%;
+
+    /* Message Bubbles */
+    --message-own: 200 95% 60%;
+    --message-own-foreground: 220 15% 5%;
+    --message-other: 25 25% 22%;
+    --message-other-foreground: 30 15% 95%;
+
+    /* Glass Effects */
+    --glass-bg: 25 25% 18% / 0.8;
+    --glass-border: 30 20% 50% / 0.3;
+    --glass-blur: blur(20px);
+
+    /* Status Colors */
+    --online: 120 60% 50%;
+    --away: 45 85% 55%;
+    --offline: 0 0% 45%;
+
+    /* UI Elements */
+    --card: 25 25% 18%;
+    --card-foreground: 30 15% 95%;
+    --popover: 25 30% 12%;
+    --popover-foreground: 30 15% 95%;
+
+    --primary: 200 95% 60%;
+    --primary-foreground: 220 15% 5%;
+
+    --secondary: 25 25% 25%;
+    --secondary-foreground: 30 15% 95%;
+
+    --muted: 25 20% 20%;
+    --muted-foreground: 30 10% 65%;
+
+    --accent: 35 70% 55%;
+    --accent-foreground: 25 15% 8%;
+
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 30 15% 95%;
+
+    --border: 25 20% 25%;
+    --input: 25 25% 20%;
+    --ring: 200 95% 60%;
+
+    --radius: 1rem;
+
+    /* Gradients */
+    --gradient-room: linear-gradient(135deg, hsl(var(--room-ambient)), hsl(var(--room-surface)));
+    --gradient-glow: radial-gradient(circle at 50% 50%, hsl(var(--room-glow) / 0.3), transparent 70%);
+    --gradient-message: linear-gradient(135deg, hsl(var(--primary)), hsl(200 85% 70%));
+
+    /* Animations & Effects */
+    --animation-float: float 6s ease-in-out infinite;
+    --animation-glow: glow 3s ease-in-out infinite alternate;
+    --animation-typing: typing 1.5s infinite;
+
+    /* Shadows */
+    --shadow-glow: 0 0 30px hsl(var(--room-glow) / 0.4);
+    --shadow-message: 0 4px 20px hsl(var(--primary) / 0.3);
+    --shadow-glass: 0 8px 32px hsl(25 15% 8% / 0.4);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground overflow-hidden;
+  }
+}
+
+@layer components {
+  /* Animated Background */
+  .room-background {
+    @apply fixed inset-0 bg-gradient-to-br from-room-ambient via-room-surface to-background;
+    background-image: var(--gradient-glow);
+    animation: var(--animation-glow);
+  }
+
+  /* Glass Morphism */
+  .glass {
+    background: hsl(var(--glass-bg));
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow: var(--shadow-glass);
+  }
+
+  /* Message Bubbles */
+  .message-bubble-own {
+    @apply bg-message-own text-message-own-foreground rounded-3xl px-4 py-3 max-w-xs ml-auto;
+    background: var(--gradient-message);
+    box-shadow: var(--shadow-message);
+    animation: slide-in-right 0.3s ease-out;
+  }
+
+  .message-bubble-other {
+    @apply bg-message-other text-message-other-foreground rounded-3xl px-4 py-3 max-w-xs mr-auto;
+    animation: slide-in-left 0.3s ease-out;
+  }
+
+  /* Floating Elements */
+  .floating {
+    animation: var(--animation-float);
+  }
+
+  /* Status Indicators */
+  .status-online {
+    @apply bg-online;
+    box-shadow: 0 0 10px hsl(var(--online) / 0.6);
+  }
+
+  .status-away {
+    @apply bg-away;
+  }
+
+  .status-offline {
+    @apply bg-offline;
+  }
+
+  /* Typing Indicator */
+  .typing-indicator {
+    animation: var(--animation-typing);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(1deg); }
+}
+
+@keyframes glow {
+  0% { opacity: 0.8; }
+  100% { opacity: 1; }
+}
+
+@keyframes slide-in-right {
+  0% { 
+    opacity: 0;
+    transform: translateX(20px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes slide-in-left {
+  0% { 
+    opacity: 0;
+    transform: translateX(-20px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes typing {
+  0%, 60%, 100% { opacity: 0.4; }
+  30% { opacity: 1; }
+}
